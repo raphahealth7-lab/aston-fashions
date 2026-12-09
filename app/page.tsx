@@ -1,34 +1,198 @@
- "use client";
+
+"use client";
 
 import { useMemo, useState } from "react";
 
 const categories = [
-  { name: "Women's Fashion", description: "Discover your style", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" },
-  { name: "Men's Fashion", description: "Everyday confidence", image: "https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=900" },
-  { name: "Children's Fashion", description: "Style for little ones", image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=900" },
-  { name: "Shoes", description: "Step out in style", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900" },
-  { name: "Accessories", description: "Complete your look", image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900" },
-  { name: "Lifestyle & More", description: "Explore more possibilities", image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" },
+  {
+    name: "Women's Fashion",
+    description: "Fashion with personality",
+    image: "/brand/4.JPG",
+  },
+  {
+    name: "Men's Fashion",
+    description: "Confidence in every look",
+    image: "/brand/3.JPG",
+  },
+  {
+    name: "Children's Fashion",
+    description: "Style for the next generation",
+    image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=900",
+  },
+  {
+    name: "Shoes",
+    description: "Step out in style",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900",
+  },
+  {
+    name: "Accessories",
+    description: "The finishing touch",
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900",
+  },
+  {
+    name: "Modest Wear",
+    description: "Elegance and confidence",
+    image: "/brand/8.JPG",
+  },
+  {
+    name: "Couples & Family",
+    description: "Create your style together",
+    image: "/brand/1.JPG",
+  },
+  {
+    name: "Lifestyle & Community",
+    description: "More than fashion",
+    image: "/brand/45.JPG",
+  },
 ];
 
 const products = [
-  { id: 1, name: "Classic Everyday Outfit", category: "Women's Fashion", price: 85000, image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900", tag: "Everyday style" },
-  { id: 2, name: "Modern Casual Wear", category: "Men's Fashion", price: 95000, image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=900", tag: "New arrival" },
-  { id: 3, name: "Classic Sneakers", category: "Shoes", price: 120000, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900", tag: "Popular" },
-  { id: 4, name: "Fashion Accessories", category: "Accessories", price: 45000, image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900", tag: "Finishing touch" },
-  { id: 5, name: "Weekend Streetwear", category: "Men's Fashion", price: 110000, image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=900", tag: "Aston edit" },
-  { id: 6, name: "Statement Look", category: "Women's Fashion", price: 135000, image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900", tag: "Featured" },
-  { id: 7, name: "Kids' Everyday Set", category: "Children's Fashion", price: 65000, image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=900", tag: "Made for play" },
-  { id: 8, name: "Lifestyle Essential", category: "Lifestyle & More", price: 55000, image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900", tag: "Explore" },
+  {
+    id: 1,
+    name: "Aston Men's Signature Look",
+    category: "Men's Fashion",
+    price: 85000,
+    image: "/brand/2.JPG",
+    tag: "Aston inspiration",
+  },
+  {
+    id: 2,
+    name: "Dalton Classic Look",
+    category: "Men's Fashion",
+    price: 120000,
+    image: "/brand/3.JPG",
+    tag: "Featured look",
+  },
+  {
+    id: 3,
+    name: "Women's Creative Collection",
+    category: "Women's Fashion",
+    price: 95000,
+    image: "/brand/4.JPG",
+    tag: "Aston inspiration",
+  },
+  {
+    id: 4,
+    name: "Aston Women's Style",
+    category: "Women's Fashion",
+    price: 110000,
+    image: "/brand/8.JPG",
+    tag: "Featured look",
+  },
+  {
+    id: 5,
+    name: "Children's Everyday Style",
+    category: "Children's Fashion",
+    price: 65000,
+    image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=900",
+    tag: "Collection inspiration",
+  },
+  {
+    id: 6,
+    name: "Classic Sneakers",
+    category: "Shoes",
+    price: 120000,
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900",
+    tag: "Popular style",
+  },
+  {
+    id: 7,
+    name: "Fashion Accessories",
+    category: "Accessories",
+    price: 45000,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900",
+    tag: "Finishing touch",
+  },
+  {
+    id: 8,
+    name: "Aston Modest Style",
+    category: "Modest Wear",
+    price: 90000,
+    image: "/brand/8.JPG",
+    tag: "Aston inspiration",
+  },
+  {
+    id: 9,
+    name: "Couples Fashion Inspiration",
+    category: "Couples & Family",
+    price: 150000,
+    image: "/brand/1.JPG",
+    tag: "Together in style",
+  },
+  {
+    id: 10,
+    name: "Aston Lifestyle Collection",
+    category: "Lifestyle & Community",
+    price: 85000,
+    image: "/brand/58.JPG",
+    tag: "Aston Collection",
+  },
+];
+
+const campaigns = [
+  {
+    src: "/brand/6.JPG",
+    title: "Join Our Team",
+    description:
+      "Aston Collection is building a creative community.",
+  },
+  {
+    src: "/brand/1.JPG",
+    title: "Style Together",
+    description:
+      "Celebrating coordinated looks and personal expression.",
+  },
+  {
+    src: "/brand/4.JPG",
+    title: "Creative Expression",
+    description:
+      "Fashion with confidence and character.",
+  },
+  {
+    src: "/brand/58.JPG",
+    title: "The Aston Collection",
+    description:
+      "Our collection and creative direction.",
+  },
+  {
+    src: "/brand/45.JPG",
+    title: "Aston Community",
+    description:
+      "Celebrating style, sport and culture.",
+  },
+  {
+    src: "/brand/2.JPG",
+    title: "Aston Standout",
+    description:
+      "Individuality, creativity and confidence.",
+  },
 ];
 
 const brandArt = [
-  { src: "/brand/aston-collection-promo.webp", alt: "Aston Collection official artwork", title: "The Aston Collection", note: "Our signature identity" },
-  { src: "/brand/aston-brand-vision.webp", alt: "Aston Fashions brand vision artwork", title: "Our Vision", note: "Fashion beyond borders" },
-  { src: "/brand/aston-collection-graphic.webp", alt: "Aston Collection graphic artwork", title: "Collection Graphics", note: "Original Aston design" },
-  { src: "/brand/aston-creative-photography.webp", alt: "Aston creative fashion photography", title: "Creative Expression", note: "Style with personality" },
-  { src: "/brand/aston-emblem.webp", alt: "Aston emblem artwork", title: "The Emblem", note: "A mark of the collection" },
-  { src: "/brand/aston-standout-artwork.webp", alt: "Aston Stand Out artwork", title: "Stand Out", note: "Be confidently yourself" },
+  {
+    src: "/brand/aston-collection-promo.webp",
+    title: "The Aston Collection",
+  },
+  {
+    src: "/brand/aston-brand-vision.webp",
+    title: "Our Vision",
+  },
+  {
+    src: "/brand/aston-collection-graphic.webp",
+    title: "Collection Graphics",
+  },
+  {
+    src: "/brand/aston-creative-photography.webp",
+    title: "Creative Expression",
+  },
+  {
+    src: "/brand/aston-emblem.webp",
+    title: "The Aston Emblem",
+  },
+  {
+    src: "/brand/aston-standout-artwork.webp",
+    title: "Stand Out",
+  },
 ];
 
 const money = (amount: number) =>
@@ -42,301 +206,914 @@ export default function Home() {
 
   const visibleProducts = useMemo(() => {
     return products.filter((product) => {
-      const matchesCategory = activeCategory === "All" || product.category === activeCategory;
-      const matchesSearch = `${product.name} ${product.category}`.toLowerCase().includes(search.toLowerCase());
-      return matchesCategory && matchesSearch;
+      const categoryMatch =
+        activeCategory === "All" ||
+        product.category === activeCategory;
+
+      const searchMatch =
+        `${product.name} ${product.category}`
+          .toLowerCase()
+          .includes(search.toLowerCase());
+
+      return categoryMatch && searchMatch;
     });
   }, [activeCategory, search]);
 
-  function addToCart(productId: number) {
-    setCart((current) => [...current, productId]);
-    setNotice("Item added to your demo bag.");
-    window.setTimeout(() => setNotice(""), 2500);
+  function chooseCategory(category: string) {
+    setActiveCategory(category);
+
+    document.getElementById("shop")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }
+
+  function addToCart(id: number) {
+    setCart((current) => [...current, id]);
+    setNotice("Added to your shopping bag.");
   }
 
   return (
     <main>
       <div className="announcement">
-        <span>ASTON COLLECTION</span>
-        <span>Style for everyone · Starting in Uganda, reaching the world</span>
-        <span>EST. 2026</span>
+        ASTON COLLECTION · UGANDA · FASHION BEYOND BORDERS
       </div>
 
       <header className="site-header">
-        <a href="/" className="brand" aria-label="Aston Fashions home">
-          <img src="/brand/aston-emblem.webp" alt="Aston Collection emblem" />
+        <a href="/" className="brand">
+          <img
+            src="/brand/aston-emblem.webp"
+            alt="Aston Fashions"
+          />
         </a>
-        <nav className="main-nav" aria-label="Main navigation">
+
+        <nav>
           <a href="/">Home</a>
           <a href="#categories">Categories</a>
           <a href="#shop">Shop</a>
+          <a href="#campaigns">Campaigns</a>
           <a href="#story">Our Story</a>
         </nav>
-        <a className="bag-link" href="#shop" aria-label={`Shopping bag with ${cart.length} items`}>
-          BAG <span>{cart.length}</span>
+
+        <a className="bag-link" href="#shop">
+          BAG ({cart.length})
         </a>
       </header>
 
       <section className="hero">
-        <div className="hero-shade" />
+        <div className="hero-overlay" />
+
         <div className="hero-content">
-          <p className="eyebrow">THE ASTON COLLECTION · UGANDA</p>
-          <h1>Own your style.<br /><em>Stand out.</em></h1>
-          <p className="hero-copy">Fashion for every moment, every personality and every generation. Discover pieces that feel like you.</p>
-          <div className="hero-actions">
-            <a className="button button-gold" href="#shop">Explore the collection</a>
-            <a className="text-link" href="#story">Discover Aston <span>↗</span></a>
-          </div>
+          <p className="eyebrow">
+            THE ASTON COLLECTION · UGANDA
+          </p>
+
+          <h1>
+            Own your style.
+            <br />
+            <em>Stand out.</em>
+          </h1>
+
+          <p>
+            Fashion for every moment, every personality
+            and every generation.
+          </p>
+
+          <a className="gold-button" href="#categories">
+            Explore the collection
+          </a>
         </div>
-        <div className="hero-side-note">ASTON FASHIONS — STYLE WITHOUT LIMITS</div>
       </section>
 
-      <section className="intro-strip" id="story">
-        <div className="intro-mark">A</div>
-        <div>
-          <p className="eyebrow">WELCOME TO ASTON FASHIONS</p>
-          <h2>More than fashion. <span>A statement.</span></h2>
-        </div>
-        <p className="intro-description">From everyday essentials to standout looks, explore fashion and lifestyle collections for everyone.</p>
+      <section className="intro" id="story">
+        <p className="eyebrow">WELCOME TO ASTON FASHIONS</p>
+
+        <h2>
+          More than fashion. <em>A statement.</em>
+        </h2>
+
+        <p>
+          Proudly starting in Uganda, with a vision to serve
+          customers across the world.
+        </p>
       </section>
 
-      <section className="section categories-section" id="categories">
+      <section className="section" id="categories">
         <div className="section-heading">
           <div>
             <p className="eyebrow">FIND YOUR EXPRESSION</p>
-            <h2>Shop by category</h2>
+            <h2>Explore our collections</h2>
           </div>
-          <p>Six ways to find your Aston style.</p>
+
+          <p>Discover a style for every occasion.</p>
         </div>
+
         <div className="category-grid">
           {categories.map((category, index) => (
-            <a href="#shop" className="category-card" key={category.name} onClick={() => setActiveCategory(category.name)}>
-              <img src={category.image} alt={category.name} />
-              <div className="category-number">0{index + 1}</div>
-              <div className="category-caption">
-                <div><h3>{category.name}</h3><p>{category.description}</p></div>
-                <span className="round-arrow">↗</span>
-              </div>
-            </a>
+            <button
+              className="category-card"
+              key={category.name}
+              onClick={() => chooseCategory(category.name)}
+            >
+              <img
+                src={category.image}
+                alt={category.name}
+                loading="lazy"
+              />
+
+              <span className="category-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <span className="category-caption">
+                <strong>{category.name}</strong>
+                <small>{category.description}</small>
+              </span>
+            </button>
           ))}
         </div>
       </section>
 
       <section className="shop-section" id="shop">
-        <div className="section-heading shop-heading">
+        <div className="section-heading">
           <div>
             <p className="eyebrow">THE ASTON EDIT</p>
-            <h2>Featured pieces</h2>
+            <h2>Featured collections</h2>
           </div>
+
           <p>Discover something made for your moment.</p>
         </div>
 
         <div className="shop-tools">
-          <div className="filters" aria-label="Filter products by category">
-            {["All", ...categories.map((category) => category.name)].map((category) => (
-              <button key={category} className={activeCategory === category ? "filter active" : "filter"} onClick={() => setActiveCategory(category)}>
+          <div className="filters">
+            {[
+              "All",
+              ...categories.map((category) => category.name),
+            ].map((category) => (
+              <button
+                key={category}
+                className={
+                  activeCategory === category
+                    ? "filter active"
+                    : "filter"
+                }
+                onClick={() => setActiveCategory(category)}
+              >
                 {category}
               </button>
             ))}
           </div>
-          <label className="search-box">
-            <span>⌕</span>
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search the collection" aria-label="Search products" />
-          </label>
+
+          <input
+            className="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search the collection..."
+            aria-label="Search products"
+          />
         </div>
 
-        {notice && <p className="notice" role="status">{notice}</p>}
+        {notice && (
+          <p className="notice" role="status">
+            {notice}
+          </p>
+        )}
 
         <div className="product-grid">
           {visibleProducts.map((product) => (
             <article className="product-card" key={product.id}>
-              <div className="product-image-wrap">
-                <img src={product.image} alt={product.name} />
-                <span className="product-tag">{product.tag}</span>
-                <button className="quick-add" onClick={() => addToCart(product.id)}>+ Add to bag</button>
+              <div className="product-image">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  loading="lazy"
+                />
+
+                <span>{product.tag}</span>
               </div>
-              <p className="product-category">{product.category}</p>
+
+              <p className="product-category">
+                {product.category}
+              </p>
+
               <h3>{product.name}</h3>
-              <p className="product-price">{money(product.price)}</p>
+
+              <p className="price">
+                {money(product.price)}
+              </p>
+
+              <button
+                className="add-button"
+                onClick={() => addToCart(product.id)}
+              >
+                + Add to bag
+              </button>
             </article>
           ))}
         </div>
-        {visibleProducts.length === 0 && <p className="empty-state">No products match that search. Try another name or category.</p>}
-        <p className="demo-note">Demo catalogue: product names, images and prices are sample content and can be edited from the management system as it is developed.</p>
+
+        {visibleProducts.length === 0 && (
+          <p className="empty-message">
+            No products found. Try another search.
+          </p>
+        )}
+
+        <p className="demo-note">
+          Product photographs and prices are illustrative
+          catalogue content. Confirm actual products,
+          availability and prices before accepting orders.
+        </p>
+      </section>
+
+      <section className="campaign-section" id="campaigns">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">ASTON CREATIVE WORLD</p>
+            <h2>Campaigns & stories</h2>
+          </div>
+
+          <p>People, fashion, creativity and community.</p>
+        </div>
+
+        <div className="campaign-grid">
+          {campaigns.map((campaign) => (
+            <article
+              className="campaign-card"
+              key={campaign.title}
+            >
+              <img
+                src={campaign.src}
+                alt={campaign.title}
+                loading="lazy"
+              />
+
+              <div>
+                <h3>{campaign.title}</h3>
+                <p>{campaign.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="brand-story">
-        <div className="story-copy">
+        <div>
           <p className="eyebrow">ASTON FASHIONS WORLDWIDE</p>
-          <h2>Fashion beyond<br /><em>borders.</em></h2>
-          <p>Proudly starting in Uganda, with a vision to serve customers across the world. Wherever you are, bring your own style.</p>
-          <a href="#categories" className="button button-outline">Explore our collections</a>
+
+          <h2>
+            Fashion beyond
+            <br />
+            <em>borders.</em>
+          </h2>
+
+          <p>
+            Proudly starting in Uganda, with a vision to serve
+            customers across the world.
+          </p>
+
+          <a href="#categories" className="gold-button">
+            Explore our collections
+          </a>
         </div>
-        <div className="story-image">
-          <img src="/brand/aston-brand-vision.webp" alt="Aston Fashions brand vision" />
-        </div>
+
+        <img
+          src="/brand/aston-brand-vision.webp"
+          alt="Aston Fashions brand vision"
+          loading="lazy"
+        />
       </section>
 
-      <section className="art-section" id="aston-art">
+      <section className="art-section">
         <div className="section-heading">
-          <div><p className="eyebrow">THE BRAND, IN ITS OWN WORDS</p><h2>Aston in focus</h2></div>
-          <p>Original Aston artwork and creative direction.</p>
+          <div>
+            <p className="eyebrow">OUR ORIGINAL BRAND ART</p>
+            <h2>Aston in focus</h2>
+          </div>
         </div>
+
         <div className="art-grid">
-          {brandArt.map((art, index) => (
-            <article className={`art-card art-card-${index + 1}`} key={art.src}>
-              <div className="art-image"><img src={art.src} alt={art.alt} /></div>
-              <div className="art-caption"><div><h3>{art.title}</h3><p>{art.note}</p></div><span>0{index + 1}</span></div>
+          {brandArt.map((art) => (
+            <article key={art.src}>
+              <img
+                src={art.src}
+                alt={art.title}
+                loading="lazy"
+              />
+
+              <h3>{art.title}</h3>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="worldwide-band">
-        <p className="eyebrow">ASTON FASHIONS</p>
-        <h2>Style without limits.</h2>
-        <p>One collection. Many expressions. Your style, your statement.</p>
-        <a href="#shop" className="button button-gold">Shop featured pieces</a>
+      <section className="social-band">
+        <p className="eyebrow">
+          FOLLOW THE ASTON CREATIVE JOURNEY
+        </p>
+
+        <h2>Stay connected.</h2>
+
+        <p>
+          Discover more fashion, campaigns and creative content.
+        </p>
+
+        <a
+          href="https://www.tiktok.com/@dw_alton"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="gold-button"
+        >
+          Follow us on TikTok ↗
+        </a>
       </section>
 
-      <footer className="site-footer">
-        <div className="footer-top">
-          <a href="/" className="footer-brand"><img src="/brand/aston-emblem.webp" alt="Aston Collection emblem" /></a>
-          <p>Fashion for everyone.<br />Style without limits.</p>
-          <div className="footer-links"><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#aston-art">Aston artwork</a></div>
+      <footer className="footer">
+        <img
+          src="/brand/aston-emblem.webp"
+          alt="Aston Fashions"
+          loading="lazy"
+        />
+
+        <p>Fashion for everyone. Style without limits.</p>
+
+        <div>
+          <a href="#categories">Categories</a>
+          <a href="#shop">Shop</a>
+          <a href="#campaigns">Campaigns</a>
+
+          <a
+            href="https://www.tiktok.com/@dw_alton"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            TikTok
+          </a>
         </div>
-        <div className="footer-bottom"><span>© 2026 Aston Fashions. All rights reserved.</span><span>Made with the Aston vision · Uganda</span></div>
+
+        <small>© 2026 Aston Fashions. Uganda.</small>
       </footer>
 
       <style jsx global>{`
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { margin: 0; background: #f6f2eb; color: #191817; font-family: Arial, Helvetica, sans-serif; }
-        a { color: inherit; text-decoration: none; }
-        button, input { font: inherit; }
-        .announcement { min-height: 34px; padding: 9px 5%; display: flex; justify-content: space-between; gap: 15px; background: #111; color: #d7bd91; font-size: 9px; letter-spacing: 1.7px; }
-        .site-header { min-height: 88px; padding: 12px 6%; display: flex; align-items: center; justify-content: space-between; gap: 25px; background: #f8f5ef; border-bottom: 1px solid #e6dfd3; }
-        .brand { display: flex; align-items: center; width: 190px; height: 66px; overflow: hidden; }
-        .brand img { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
-        .main-nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 42px); font-size: 12px; letter-spacing: .5px; }
-        .main-nav a:hover, .footer-links a:hover { color: #a77b43; }
-        .bag-link { padding: 12px 16px; border: 1px solid #b48a52; font-size: 10px; letter-spacing: 1.5px; white-space: nowrap; }
-        .bag-link span { display: inline-grid; place-items: center; margin-left: 7px; width: 20px; height: 20px; border-radius: 50%; background: #b48a52; color: #fff; }
-        .hero { min-height: 590px; position: relative; display: flex; align-items: center; padding: 75px 10%; overflow: hidden; color: white; background: #171615 url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1900") center 38% / cover no-repeat; }
-        .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,8,.88) 0%, rgba(8,8,8,.62) 48%, rgba(8,8,8,.12) 100%); }
-        .hero-content { position: relative; z-index: 1; max-width: 620px; }
-        .eyebrow { margin: 0 0 15px; color: #b58b55; font-size: 10px; font-weight: 700; letter-spacing: 3px; }
-        .hero h1, .story-copy h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(48px, 7vw, 86px); line-height: .99; letter-spacing: -2px; }
-        .hero h1 em, .story-copy h2 em { color: #d2ad78; font-weight: 400; }
-        .hero-copy { max-width: 420px; margin: 25px 0 30px; color: #e7e2dc; font-size: 14px; line-height: 1.9; }
-        .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; }
-        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 23px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; transition: .2s ease; }
-        .button-gold { background: #b58b55; color: #fff; }
-        .button-gold:hover { background: #987044; transform: translateY(-2px); }
-        .text-link { color: #eee; font-size: 11px; letter-spacing: .8px; }
-        .text-link span { color: #d2ad78; margin-left: 6px; }
-        .hero-side-note { position: absolute; right: 25px; bottom: 28px; writing-mode: vertical-rl; color: rgba(255,255,255,.65); font-size: 8px; letter-spacing: 2px; }
-        .intro-strip { display: grid; grid-template-columns: 75px 1.2fr 1fr; align-items: center; gap: 28px; padding: 58px 9%; background: #eee8dd; }
-        .intro-mark { display: grid; place-items: center; width: 62px; height: 62px; border: 1px solid #b58b55; border-radius: 50%; color: #a77b43; font-family: Georgia, serif; font-size: 34px; }
-        .intro-strip h2, .section-heading h2, .art-section h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(29px, 4vw, 43px); font-weight: 400; }
-        .intro-strip h2 span { color: #a77b43; font-style: italic; }
-        .intro-description { max-width: 390px; margin: 0; color: #716b62; font-size: 13px; line-height: 1.9; }
-        .section { padding: 82px 7%; }
-        .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
-        .section-heading > p { margin: 0 0 5px; color: #81796e; font-size: 12px; }
-        .category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-        .category-card { position: relative; display: block; height: 355px; overflow: hidden; background: #d8d0c4; }
-        .category-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.75)); }
-        .category-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
-        .category-card:hover img { transform: scale(1.06); }
-        .category-number { position: absolute; z-index: 1; top: 17px; left: 18px; color: #fff; font-size: 10px; letter-spacing: 2px; }
-        .category-caption { position: absolute; z-index: 1; right: 20px; bottom: 20px; left: 20px; display: flex; align-items: end; justify-content: space-between; color: #fff; }
-        .category-caption h3 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 23px; font-weight: 400; }
-        .category-caption p { margin: 0; color: #e2ddd5; font-size: 11px; }
-        .round-arrow { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; }
-        .shop-section { padding: 82px 7%; background: #eae4d9; }
-        .shop-tools { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 30px; }
-        .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-        .filter { border: 1px solid #d0c6b7; background: transparent; padding: 9px 12px; color: #5e584f; cursor: pointer; font-size: 10px; }
-        .filter.active, .filter:hover { border-color: #1b1a18; background: #1b1a18; color: #fff; }
-        .search-box { display: flex; align-items: center; gap: 8px; min-width: 210px; padding: 10px 12px; background: #f8f5ef; border: 1px solid #d9d0c3; }
-        .search-box span { color: #9a774b; font-size: 21px; }
-        .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #222; font-size: 11px; }
-        .notice { padding: 12px 15px; background: #24211d; color: #e9d1ad; font-size: 12px; }
-        .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; }
-        .product-card { min-width: 0; }
-        .product-image-wrap { position: relative; height: 290px; overflow: hidden; background: #d8d0c4; }
-        .product-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
-        .product-card:hover .product-image-wrap img { transform: scale(1.04); }
-        .product-tag { position: absolute; top: 13px; left: 13px; padding: 7px 9px; background: rgba(248,245,239,.92); color: #5e4a31; font-size: 9px; letter-spacing: .6px; }
-        .quick-add { position: absolute; right: 12px; bottom: 12px; left: 12px; padding: 12px; border: 0; background: rgba(20,19,18,.92); color: white; cursor: pointer; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: .2s; }
-        .product-card:hover .quick-add, .quick-add:focus { opacity: 1; transform: translateY(0); }
-        .product-category { margin: 16px 0 7px; color: #8d8172; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; }
-        .product-card h3 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 17px; font-weight: 400; }
-        .product-price { margin: 0; color: #8c673b; font-size: 12px; font-weight: 700; }
-        .empty-state, .demo-note { color: #766e63; font-size: 12px; line-height: 1.7; }
-        .demo-note { margin: 30px 0 0; }
-        .brand-story { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 490px; background: #171615; color: #fff; }
-        .story-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 65px 10%; }
-        .story-copy h2 { font-size: clamp(42px, 5vw, 64px); }
-        .story-copy > p:not(.eyebrow) { max-width: 390px; margin: 22px 0 27px; color: #c9c2b8; font-size: 13px; line-height: 1.9; }
-        .button-outline { border: 1px solid #b58b55; color: #e4c79e; }
-        .button-outline:hover { background: #b58b55; color: white; }
-        .story-image { min-height: 420px; padding: 35px; display: grid; place-items: center; background: #24211d; }
-        .story-image img { display: block; width: 100%; max-height: 430px; object-fit: contain; border: 1px solid rgba(210,173,120,.4); }
-        .art-section { padding: 82px 7%; background: #f6f2eb; }
-        .art-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; }
-        .art-card { min-width: 0; }
-        .art-image { display: grid; place-items: center; height: 290px; padding: 13px; overflow: hidden; background: #e9e1d5; border: 1px solid #ded4c5; }
-        .art-image img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s; }
-        .art-card:hover .art-image img { transform: scale(1.025); }
-        .art-caption { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 14px 2px; border-bottom: 1px solid #ded6ca; }
-        .art-caption h3 { margin: 0 0 5px; font-family: Georgia, serif; font-size: 17px; font-weight: 400; }
-        .art-caption p { margin: 0; color: #8a8176; font-size: 10px; }
-        .art-caption > span { color: #a77b43; font-size: 10px; letter-spacing: 1px; }
-        .worldwide-band { padding: 75px 20px; text-align: center; background: #e9e1d5; }
-        .worldwide-band h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(34px, 5vw, 52px); font-weight: 400; }
-        .worldwide-band > p:not(.eyebrow) { margin: 13px 0 24px; color: #71695f; font-size: 12px; }
-        .site-footer { padding: 48px 7% 20px; background: #111; color: #fff; }
-        .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-bottom: 38px; }
-        .footer-brand { display: block; width: 160px; height: 75px; }
-        .footer-brand img { width: 100%; height: 100%; object-fit: contain; }
-        .footer-top > p { color: #aaa197; font-family: Georgia, serif; font-size: 15px; line-height: 1.6; }
-        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; color: #d7cfc4; font-size: 10px; }
-        .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 18px; border-top: 1px solid #34302b; color: #817a70; font-size: 9px; letter-spacing: .5px; }
-        @media (max-width: 850px) {
-          .main-nav { gap: 14px; }
-          .intro-strip { grid-template-columns: 60px 1fr; }
-          .intro-description { grid-column: 2; }
-          .category-grid, .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .brand-story { grid-template-columns: 1fr; }
-          .story-image { min-height: 300px; }
-          .shop-tools { align-items: stretch; flex-direction: column; }
+        * {
+          box-sizing: border-box;
         }
-        @media (max-width: 560px) {
-          .announcement { justify-content: center; text-align: center; }
-          .announcement span:first-child, .announcement span:last-child { display: none; }
-          .site-header { min-height: 75px; padding: 10px 5%; flex-wrap: wrap; }
-          .brand { width: 135px; height: 52px; }
-          .main-nav { order: 3; width: 100%; justify-content: space-between; padding: 8px 0 2px; font-size: 10px; }
-          .bag-link { padding: 8px 10px; }
-          .hero { min-height: 520px; padding: 55px 7%; background-position: 58% center; }
-          .hero h1 { font-size: 53px; }
-          .hero-side-note { display: none; }
-          .intro-strip { grid-template-columns: 1fr; gap: 14px; padding: 42px 7%; }
-          .intro-description { grid-column: auto; }
-          .section, .shop-section, .art-section { padding: 58px 5%; }
-          .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
-          .category-grid, .art-grid { grid-template-columns: 1fr; }
-          .category-card { height: 330px; }
-          .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 11px; }
-          .product-image-wrap { height: 220px; }
-          .quick-add { opacity: 1; transform: none; padding: 10px 5px; font-size: 8px; }
-          .story-copy { padding: 55px 7%; }
-          .story-image { padding: 18px; min-height: 240px; }
-          .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
-          .footer-links { gap: 14px; }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          margin: 0;
+          background: #f6f2eb;
+          color: #191817;
+          font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        button,
+        input {
+          font: inherit;
+        }
+
+        button {
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        .announcement {
+          padding: 11px;
+          text-align: center;
+          background: #111;
+          color: #d7bd91;
+          font-size: 10px;
+          letter-spacing: 2px;
+        }
+
+        .site-header {
+          min-height: 85px;
+          padding: 12px 6%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          background: #f8f5ef;
+          border-bottom: 1px solid #e6dfd3;
+        }
+
+        .brand {
+          width: 160px;
+          height: 62px;
+          flex-shrink: 0;
+        }
+
+        .brand img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+
+        nav {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 24px;
+          font-size: 12px;
+        }
+
+        nav a:hover,
+        .footer a:hover {
+          color: #a77b43;
+        }
+
+        .bag-link {
+          padding: 12px 16px;
+          border: 1px solid #b48a52;
+          font-size: 11px;
+          white-space: nowrap;
+        }
+
+        .hero {
+          min-height: 570px;
+          position: relative;
+          display: flex;
+          align-items: center;
+          padding: 70px 10%;
+          color: white;
+          background:
+            #171615
+            url("/brand/aston-collection-promo.webp")
+            center / cover no-repeat;
+        }
+
+        .hero-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.83),
+            rgba(0, 0, 0, 0.15)
+          );
+        }
+
+        .hero-content {
+          position: relative;
+          max-width: 570px;
+        }
+
+        .eyebrow {
+          color: #b58b55;
+          font-size: 10px;
+          font-weight: bold;
+          letter-spacing: 2.5px;
+        }
+
+        .hero h1,
+        .brand-story h2 {
+          margin: 15px 0;
+          font: 400 clamp(48px, 7vw, 82px)/1 Georgia, serif;
+        }
+
+        .hero h1 em,
+        .brand-story em {
+          color: #d2ad78;
+        }
+
+        .hero-content > p:not(.eyebrow) {
+          max-width: 420px;
+          line-height: 1.8;
+          color: #eee;
+        }
+
+        .gold-button {
+          display: inline-block;
+          margin-top: 18px;
+          padding: 15px 22px;
+          background: #b58b55;
+          color: white;
+          font-size: 11px;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          transition: background 0.2s;
+        }
+
+        .gold-button:hover {
+          background: #8e683d;
+        }
+
+        .intro {
+          padding: 65px 8%;
+          text-align: center;
+          background: #eee8dd;
+        }
+
+        .intro h2,
+        .section-heading h2,
+        .art-section h2 {
+          margin: 8px 0;
+          font: 400 clamp(30px, 4vw, 44px) Georgia, serif;
+        }
+
+        .intro h2 em {
+          color: #a77b43;
+        }
+
+        .intro > p:last-child {
+          color: #716b62;
+          line-height: 1.8;
+        }
+
+        .section,
+        .shop-section,
+        .campaign-section,
+        .art-section {
+          padding: 75px 7%;
+        }
+
+        .section-heading {
+          display: flex;
+          justify-content: space-between;
+          align-items: end;
+          gap: 20px;
+          margin-bottom: 30px;
+        }
+
+        .section-heading > p {
+          color: #81796e;
+          font-size: 12px;
+        }
+
+        .category-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 18px;
+        }
+
+        .category-card {
+          position: relative;
+          height: 320px;
+          padding: 0;
+          overflow: hidden;
+          border: 0;
+          background: #ddd;
+          color: white;
+          text-align: left;
+          cursor: pointer;
+        }
+
+        .category-card::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            transparent 35%,
+            rgba(0, 0, 0, 0.78)
+          );
+        }
+
+        .category-card img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.4s;
+        }
+
+        .category-card:hover img {
+          transform: scale(1.05);
+        }
+
+        .category-number,
+        .category-caption {
+          position: absolute;
+          z-index: 1;
+        }
+
+        .category-number {
+          top: 15px;
+          left: 15px;
+          font-size: 12px;
+        }
+
+        .category-caption {
+          bottom: 20px;
+          left: 20px;
+          right: 10px;
+        }
+
+        .category-caption strong {
+          display: block;
+          font: 22px Georgia, serif;
+        }
+
+        .category-caption small {
+          display: block;
+          margin-top: 7px;
+        }
+
+        .shop-section {
+          background: #eae4d9;
+        }
+
+        .shop-tools {
+          margin-bottom: 28px;
+        }
+
+        .filters {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .filter {
+          padding: 9px 12px;
+          border: 1px solid #cfc4b5;
+          background: transparent;
+          cursor: pointer;
+          font-size: 10px;
+        }
+
+        .filter.active {
+          background: #191817;
+          color: white;
+        }
+
+        .search {
+          width: 100%;
+          max-width: 350px;
+          margin-top: 16px;
+          padding: 13px;
+          border: 1px solid #d0c6b7;
+          background: #fffdf9;
+        }
+
+        .product-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 24px 18px;
+        }
+
+        .product-card {
+          min-width: 0;
+        }
+
+        .product-image {
+          position: relative;
+          height: 300px;
+          overflow: hidden;
+          background: #ddd;
+        }
+
+        .product-image img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.4s;
+        }
+
+        .product-image:hover img {
+          transform: scale(1.04);
+        }
+
+        .product-image span {
+          position: absolute;
+          top: 12px;
+          left: 12px;
+          padding: 7px 10px;
+          background: #f8f5ef;
+          font-size: 10px;
+        }
+
+        .product-category {
+          margin: 14px 0 6px;
+          color: #8d8172;
+          font-size: 10px;
+          text-transform: uppercase;
+        }
+
+        .product-card h3 {
+          font: 19px Georgia, serif;
+        }
+
+        .price {
+          color: #8c673b;
+          font-weight: bold;
+        }
+
+        .add-button {
+          width: 100%;
+          padding: 12px;
+          border: 0;
+          background: #191817;
+          color: white;
+          cursor: pointer;
+        }
+
+        .add-button:hover {
+          background: #8e683d;
+        }
+
+        .notice {
+          padding: 12px;
+          background: #25221e;
+          color: #e9d1ad;
+        }
+
+        .empty-message {
+          padding: 20px 0;
+        }
+
+        .demo-note {
+          margin-top: 25px;
+          color: #766e63;
+          font-size: 12px;
+          line-height: 1.6;
+        }
+
+        .campaign-grid,
+        .art-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 22px;
+        }
+
+        .campaign-card {
+          background: #eee8dd;
+          overflow: hidden;
+        }
+
+        .campaign-card img {
+          width: 100%;
+          height: 330px;
+          object-fit: cover;
+          transition: transform 0.4s;
+        }
+
+        .campaign-card:hover img {
+          transform: scale(1.03);
+        }
+
+        .campaign-card div {
+          padding: 15px;
+        }
+
+        .campaign-card h3,
+        .art-grid h3 {
+          font: 20px Georgia, serif;
+        }
+
+        .campaign-card p {
+          color: #716b62;
+          font-size: 12px;
+          line-height: 1.6;
+        }
+
+        .brand-story {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 35px;
+          align-items: center;
+          padding: 70px 8%;
+          background: #171615;
+          color: white;
+        }
+
+        .brand-story > div > p:not(.eyebrow) {
+          max-width: 400px;
+          color: #ccc;
+          line-height: 1.8;
+        }
+
+        .brand-story > img {
+          width: 100%;
+          max-height: 430px;
+          object-fit: contain;
+        }
+
+        .art-section {
+          background: #f6f2eb;
+        }
+
+        .art-grid img {
+          width: 100%;
+          height: 280px;
+          object-fit: contain;
+          padding: 12px;
+          background: #e9e1d5;
+        }
+
+        .social-band {
+          padding: 70px 20px;
+          text-align: center;
+          background: #e9e1d5;
+        }
+
+        .social-band h2 {
+          font: 42px Georgia, serif;
+        }
+
+        .social-band > p:not(.eyebrow) {
+          color: #71695f;
+        }
+
+        .footer {
+          padding: 45px 7% 25px;
+          text-align: center;
+          background: #111;
+          color: white;
+        }
+
+        .footer > img {
+          width: 150px;
+          height: 75px;
+          object-fit: contain;
+        }
+
+        .footer > p {
+          color: #aaa197;
+        }
+
+        .footer div {
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 22px;
+          margin: 25px 0;
+          font-size: 12px;
+        }
+
+        .footer small {
+          color: #817a70;
+        }
+
+        @media (max-width: 1050px) {
+          .category-grid,
+          .product-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @media (max-width: 800px) {
+          .site-header {
+            flex-wrap: wrap;
+          }
+
+          nav {
+            order: 3;
+            width: 100%;
+            justify-content: center;
+          }
+
+          .campaign-grid,
+          .art-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .brand-story {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        @media (max-width: 540px) {
+          .site-header {
+            justify-content: space-between;
+          }
+
+          nav {
+            gap: 12px;
+            font-size: 10px;
+          }
+
+          .hero {
+            min-height: 480px;
+            padding: 45px 7%;
+          }
+
+          .category-grid,
+          .campaign-grid,
+          .art-grid,
+          .product-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .category-card {
+            height: 320px;
+          }
+
+          .product-image {
+            height: 360px;
+          }
+
+          .section,
+          .shop-section,
+          .campaign-section,
+          .art-section {
+            padding: 55px 5%;
+          }
+
+          .section-heading {
+            align-items: flex-start;
+            flex-direction: column;
+          }
         }
       `}</style>
     </main>
